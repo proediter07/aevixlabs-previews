@@ -257,40 +257,44 @@
           <a href="#fees" class="btn btn--outline">Full Private &amp; PRSI Fee List</a>
         </div>
 
-        <!-- Signature Interactive 32-Tooth Clinical Odontogram & Service Map -->
+        <!-- Signature Interactive Single-Arch Clinical Odontogram & Service Map -->
         <div class="arch-card reveal" id="dental-arch-card">
           <div class="arch-card__info">
-            <span class="eyebrow">Interactive 32-Tooth Odontogram</span>
-            <h3 id="arch-zone-title">Select any tooth or treatment to preview care in the mouth</h3>
+            <span class="eyebrow">Interactive 16-Tooth Dental Arch</span>
+            <h3 id="arch-zone-title">Tap one troubled tooth—or pick a full-mouth zone</h3>
             <p id="arch-zone-desc">
-              Click any individual tooth on the 32-tooth clinical chart—or pick a zone or service below—to animate where each Dun Laoghaire Dental treatment works.
+              Have pain or a chip in one specific tooth? Tap that exact tooth on the arch to see fixes for it. Want a check-up, cleaning, whitening, or aligners for all teeth? Pick any section below.
             </p>
             <div class="arch-zone-pills" id="arch-zone-pills" role="group" aria-label="Filter treatments by tooth zone or patient need">
-              <button type="button" class="arch-zone-btn is-active" data-arch-zone="all">All 15 Services</button>
+              <button type="button" class="arch-zone-btn is-active" data-arch-zone="all">All Teeth (Show All 15)</button>
               <button type="button" class="arch-zone-btn" data-arch-zone="front">Front Smile (Invisalign · Veneers)</button>
               <button type="button" class="arch-zone-btn" data-arch-zone="molars">Back Molars (Crowns · Root Canal)</button>
               <button type="button" class="arch-zone-btn" data-arch-zone="roots">Missing Teeth (Implants · Bridges)</button>
-              <button type="button" class="arch-zone-btn" data-arch-zone="gums">Hygiene &amp; PRSI Check-up</button>
+              <button type="button" class="arch-zone-btn" data-arch-zone="gums">Full Mouth / Hygiene (PRSI €30)</button>
               <button type="button" class="arch-zone-btn arch-zone-btn--urgent" data-arch-zone="urgent">Same-Day Emergency</button>
               <button type="button" class="arch-zone-btn" data-arch-zone="nervous">Nervous / Phobic Care</button>
+            </div>
+            <div class="arch-reset-row" id="arch-reset-row" hidden>
+              <button type="button" class="arch-reset-btn" id="arch-reset-btn">← Back to All Teeth (Show All 15 Services)</button>
             </div>
           </div>
 
           <div class="arch-svg-wrap">
             <div class="arch-svg-caption">
-              <span>32-TOOTH CLINICAL CHART · TAP ANY TOOTH</span>
+              <span>SINGLE ARCH · TAP 1 TOOTH OR FULL SECTION</span>
               <strong id="arch-active-badge">15 Services Ready</strong>
             </div>
             <svg
               id="odontogram-svg"
               class="dental-arch-svg"
-              viewBox="0 0 409 694"
+              viewBox="-8 -6 425 336"
               role="img"
-              aria-label="Interactive 32-tooth anatomical dental odontogram"
+              aria-label="Interactive 16-tooth single anatomical dental arch"
             >
               <!-- Populated cleanly from real MIT anatomical tooth paths in app.js -->
             </svg>
             <div class="arch-zone-legend">
+              <button type="button" class="arch-legend-btn" data-arch-zone="all"><span class="arch-legend-dot"></span>All Teeth</button>
               <button type="button" class="arch-legend-btn" data-arch-zone="front"><span class="arch-legend-dot"></span>Smile Zone</button>
               <button type="button" class="arch-legend-btn" data-arch-zone="molars"><span class="arch-legend-dot"></span>Molars &amp; Fillings</button>
               <button type="button" class="arch-legend-btn" data-arch-zone="roots"><span class="arch-legend-dot"></span>Implants &amp; Bridges</button>

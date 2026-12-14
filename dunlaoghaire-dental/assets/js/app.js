@@ -547,38 +547,87 @@
 
   const ODONTOGRAM_QUADRANTS = [
     { prefix: "1", label: "Upper Right", transform: "" },
-    { prefix: "2", label: "Upper Left", transform: "scale(-1, 1) translate(-409, 0)" },
-    { prefix: "3", label: "Lower Left", transform: "scale(-1, -1) translate(-409, -694)" },
-    { prefix: "4", label: "Lower Right", transform: "scale(1, -1) translate(0, -694)" }
+    { prefix: "2", label: "Upper Left", transform: "scale(-1, 1) translate(-409, 0)" }
   ];
 
-  const ALL_FDI_TEETH = ODONTOGRAM_QUADRANTS.flatMap((q) =>
-    ["1", "2", "3", "4", "5", "6", "7", "8"].map((n) => `${q.prefix}${n}`)
-  );
+  // Order clockwise from Patient Right Wisdom (18) around Front Smile (11/21) to Left Wisdom (28)
+  const ALL_FDI_TEETH = [
+    "18", "17", "16", "15", "14", "13", "12", "11",
+    "21", "22", "23", "24", "25", "26", "27", "28"
+  ];
 
+  // Single-tooth clinical mapping: tapping ANY 1 tooth highlights ALL fixes suitable for that tooth
   const TOOTH_POSITION_MAP = {
-    "1": { name: "Central Incisor", zone: "front", txId: "veneers" },
-    "2": { name: "Lateral Incisor", zone: "front", txId: "whitening" },
-    "3": { name: "Canine", zone: "front", txId: "invisalign" },
-    "4": { name: "First Premolar", zone: "molars", txId: "bridges" },
-    "5": { name: "Second Premolar", zone: "molars", txId: "fillings" },
-    "6": { name: "First Molar", zone: "molars", txId: "crowns" },
-    "7": { name: "Second Molar", zone: "molars", txId: "root-canal" },
-    "8": { name: "Wisdom Tooth", zone: "urgent", txId: "extractions" }
+    "1": {
+      name: "Central Incisor",
+      zone: "front",
+      txId: "veneers",
+      desc: "Chipped, stained, crooked, or aching front tooth? Showing cosmetic & restorative treatments suited for a front incisor.",
+      ids: ["fillings", "veneers", "crowns", "root-canal", "emergency", "whitening", "invisalign", "extractions"]
+    },
+    "2": {
+      name: "Lateral Incisor",
+      zone: "front",
+      txId: "fillings",
+      desc: "Chipped edge, gap, cavity, or sensitivity on a lateral incisor? Showing targeted repairs and cosmetic options below.",
+      ids: ["fillings", "veneers", "crowns", "root-canal", "emergency", "whitening", "invisalign", "extractions"]
+    },
+    "3": {
+      name: "Canine",
+      zone: "front",
+      txId: "invisalign",
+      desc: "Need to align, brighten, repair, or relieve pain in a canine tooth? Showing single-tooth & smile options below.",
+      ids: ["invisalign", "fillings", "veneers", "crowns", "root-canal", "emergency", "whitening", "extractions"]
+    },
+    "4": {
+      name: "First Premolar",
+      zone: "molars",
+      txId: "fillings",
+      desc: "Decay, fracture, deep ache, or missing premolar gap? Showing exact fillings, bridges, crowns, root canal & implant fixes.",
+      ids: ["fillings", "bridges", "crowns", "root-canal", "implants", "extractions", "emergency"]
+    },
+    "5": {
+      name: "Second Premolar",
+      zone: "molars",
+      txId: "bridges",
+      desc: "Cracked filling, toothache, or missing second premolar? Showing single-tooth & replacement treatments below.",
+      ids: ["fillings", "bridges", "crowns", "root-canal", "implants", "extractions", "emergency"]
+    },
+    "6": {
+      name: "First Molar",
+      zone: "molars",
+      txId: "crowns",
+      desc: "Molar pain, broken filling, cracked cusp, or missing back tooth? Showing restorative crowns, root canal, implants & urgent care.",
+      ids: ["crowns", "root-canal", "fillings", "implants", "bridges", "extractions", "emergency"]
+    },
+    "7": {
+      name: "Second Molar",
+      zone: "molars",
+      txId: "root-canal",
+      desc: "Chewing pain, deep cavity, or cracked back molar? Showing targeted molar repair and extraction options below.",
+      ids: ["crowns", "root-canal", "fillings", "implants", "extractions", "emergency"]
+    },
+    "8": {
+      name: "Wisdom Tooth",
+      zone: "urgent",
+      txId: "extractions",
+      desc: "Swollen gum, wisdom tooth pressure, or impaction? Showing gentle extraction & same-day emergency relief options.",
+      ids: ["extractions", "emergency", "pain-free", "exam"]
+    }
   };
 
   const SERVICE_TEETH = {
     exam: {
       teeth: ALL_FDI_TEETH,
       anim: "sweep",
-      badge: "All 32 Teeth",
-      title: "Routine Examination & Digital X-Ray — Full Mouth",
+      badge: "All 16 Arch Teeth",
+      title: "Routine Examination & Digital X-Ray — Full Arch",
       desc: "Every tooth, existing filling, bite contact, and gum pocket checked—plus 1 free PRSI dental exam per year."
     },
     cleaning: {
       teeth: ALL_FDI_TEETH,
       anim: "hygiene",
-      badge: "32-Tooth Hygiene",
+      badge: "Full Arch Hygiene",
       title: "Scale & Polish / Hygienist Cleaning (€30 PRSI)",
       desc: "Ultrasonic calculus removal and tea, coffee, or red wine stain polishing across every tooth surface and gumline."
     },
@@ -587,47 +636,47 @@
       anim: "hygiene",
       badge: "Periodontal Care",
       title: "Periodontal & Gum Disease Treatment",
-      desc: "Targeted deep cleaning below the gum margin to halt bleeding, pocketing, and bone support loss around upper & lower arches."
+      desc: "Targeted deep cleaning below the gum margin to halt bleeding, pocketing, and bone support loss around the arch."
     },
     invisalign: {
-      teeth: ["15", "14", "13", "12", "11", "21", "22", "23", "24", "25", "35", "34", "33", "32", "31", "41", "42", "43", "44", "45"],
+      teeth: ["15", "14", "13", "12", "11", "21", "22", "23", "24", "25"],
       anim: "aligner",
-      badge: "20 Smile-Zone Teeth",
+      badge: "10 Smile-Zone Teeth",
       title: "Invisalign Clear Aligners & 6 Month Smiles",
-      desc: "Custom-mapped clear aligners apply gentle sequential forces across upper and lower incisors, canines, and premolars."
+      desc: "Custom-mapped clear aligners apply gentle sequential forces across incisors, canines, and premolars."
     },
     whitening: {
-      teeth: ["14", "13", "12", "11", "21", "22", "23", "24", "34", "33", "32", "31", "41", "42", "43", "44"],
+      teeth: ["14", "13", "12", "11", "21", "22", "23", "24"],
       anim: "whiten",
-      badge: "16 Smile Teeth",
+      badge: "8 Smile Teeth",
       title: "Custom Lab-Made Home Teeth Whitening",
-      desc: "Bespoke upper and lower whitening trays lift deep enamel staining across the 16 visible smile teeth without harsh sensitivity."
+      desc: "Bespoke whitening trays lift deep enamel staining across the visible smile zone without harsh sensitivity."
     },
     veneers: {
       teeth: ["13", "12", "11", "21", "22", "23"],
       anim: "veneer",
-      badge: "Upper Front 6 (13–23)",
-      title: "Porcelain & Composite Veneers — Upper Smile",
+      badge: "Front 6 (13–23)",
+      title: "Porcelain & Composite Veneers — Front Smile",
       desc: "Ultra-thin custom facings bonded to upper front teeth to refine chipped edges, spacing, or shade harmony."
     },
     fillings: {
-      teeth: ["16", "26", "36", "46", "15", "35"],
+      teeth: ["16", "15", "25", "26"],
       anim: "restore",
       badge: "Premolars & Molars",
       title: "White Composite & Amalgam Dental Fillings",
       desc: "Removes decay and seals biting grooves or chipped cusps cleanly with shade-matched composite resin."
     },
     "root-canal": {
-      teeth: ["26", "36"],
+      teeth: ["26"],
       anim: "endo",
-      badge: "Nerve Canal Therapy",
-      title: "Painless Root Canal Treatment (26 & 36 Demo)",
-      desc: "Numbs and disinfects inflamed molar or premolar root canals so an aching natural tooth is saved instead of extracted."
+      badge: "Single-Tooth Nerve Care",
+      title: "Painless Root Canal Treatment (Molar Demo)",
+      desc: "Numbs and disinfects inflamed root canals so an aching natural tooth is saved instead of extracted."
     },
     crowns: {
-      teeth: ["16", "26", "36", "46"],
+      teeth: ["16", "26"],
       anim: "crown",
-      badge: "First Molars (16–46)",
+      badge: "First Molars (16, 26)",
       title: "Custom Porcelain, Zirconia & Gold Crowns",
       desc: "Full-coverage laboratory restorations reinforcing cracked, heavily filled, or root-treated back molars."
     },
@@ -639,35 +688,35 @@
       desc: "Uses healthy neighbouring teeth (14 & 16) as strong abutments to permanently bridge a missing tooth space (15)."
     },
     implants: {
-      teeth: ["36", "46"],
+      teeth: ["16", "25"],
       anim: "implant",
-      badge: "Implant Sites (36, 46)",
+      badge: "Implant Sites (16, 25)",
       title: "Titanium Dental Implants — Permanent Roots",
-      desc: "Biocompatible titanium posts placed into the jawbone to replace missing molars or single teeth for 20–30+ years."
+      desc: "Biocompatible titanium posts placed to replace missing single teeth permanently for 20–30+ years."
     },
     dentures: {
-      teeth: ["17", "16", "15", "14", "13", "12", "11", "21", "22", "23", "24", "25", "26", "27", "37", "36", "35", "34", "33", "32", "31", "41", "42", "43", "44", "45", "46", "47"],
+      teeth: ["17", "16", "15", "14", "13", "12", "11", "21", "22", "23", "24", "25", "26", "27"],
       anim: "sweep",
       badge: "Partial / Full Arch",
       title: "Precision Acrylic & Chrome-Cobalt Dentures",
       desc: "Balanced partial or full dentures restoring natural facial support, clear speech, and comfortable chewing."
     },
     extractions: {
-      teeth: ["18", "28", "38", "48"],
+      teeth: ["18", "28"],
       anim: "extract",
-      badge: "Wisdom Teeth (18–48)",
+      badge: "Wisdom Teeth (18, 28)",
       title: "Gentle & Surgical Wisdom Tooth Extractions",
-      desc: "Comfortable numbing-first removal of impacted or painful third molars and non-restorable teeth."
+      desc: "Comfortable numbing-first removal of impacted or painful wisdom teeth and non-restorable teeth."
     },
     emergency: {
-      teeth: ["26", "11", "48"],
+      teeth: ["26", "11", "18"],
       anim: "urgent",
       badge: "Same-Day Urgent",
       title: "Same-Day Emergency Consult (€60) — Until 8 PM",
       desc: "Immediate pain relief for sudden toothache, broken front teeth, lost crowns, or wisdom flare-ups Mon–Thu."
     },
     "pain-free": {
-      teeth: ["26", "36"],
+      teeth: ["16", "26"],
       anim: "hygiene",
       badge: "Nervous Patient Care",
       title: "Unhurried Pain-Free Protocol — Since 1976",
@@ -677,19 +726,19 @@
       teeth: ALL_FDI_TEETH,
       anim: "sweep",
       badge: "All 15 Services",
-      title: "Select any tooth or treatment to preview care in the mouth",
-      desc: "Click any individual tooth on the 32-tooth clinical chart—or pick a zone or service below—to animate where each treatment works."
+      title: "Tap one troubled tooth—or pick a full-mouth zone",
+      desc: "Have pain or a chip in one specific tooth? Tap that exact tooth on the arch to see fixes for it. Want full-mouth care? Pick any section below."
     }
   };
 
   const ARCH_ZONES = {
     all: {
-      title: "Select any tooth or treatment to preview care in the mouth",
-      desc: "Click any individual tooth on the 32-tooth clinical chart—or pick a zone or service below—to animate where each Dun Laoghaire Dental treatment works.",
+      title: "Tap one troubled tooth—or pick a full-mouth zone",
+      desc: "Have pain or a chip in one specific tooth? Tap that exact tooth on the arch to see fixes for it. Want a check-up, cleaning, whitening, or aligners for all teeth? Pick any section below.",
       badge: "15 Services Ready",
       svgZone: null,
-      teeth: [],
-      anim: null,
+      teeth: ALL_FDI_TEETH,
+      anim: "sweep",
       ids: null
     },
     front: {
@@ -697,7 +746,7 @@
       desc: "Discreet Invisalign clear aligners (plus 6 Month Smiles), custom lab-made teeth whitening trays, porcelain or composite veneers, and tooth-coloured fillings.",
       badge: "4 Cosmetic & Smile Options",
       svgZone: "front",
-      teeth: ["13", "12", "11", "21", "22", "23", "33", "32", "31", "41", "42", "43"],
+      teeth: ["13", "12", "11", "21", "22", "23"],
       anim: "aligner",
       ids: ["invisalign", "whitening", "veneers", "fillings"]
     },
@@ -706,7 +755,7 @@
       desc: "Protect cracked, heavily filled, or aching molars with white or amalgam fillings, painless root canal treatment, custom crowns, bridges, or emergency care.",
       badge: "6 Restorative & Urgent Options",
       svgZone: "molars",
-      teeth: ["17", "16", "15", "14", "24", "25", "26", "27", "37", "36", "35", "34", "44", "45", "46", "47"],
+      teeth: ["17", "16", "15", "14", "24", "25", "26", "27"],
       anim: "crown",
       ids: ["crowns", "root-canal", "fillings", "bridges", "emergency", "extractions"]
     },
@@ -715,14 +764,14 @@
       desc: "Replace missing teeth permanently with titanium dental implants (20–30 yr lifespan), fixed dental bridges, or custom acrylic & chrome-cobalt dentures.",
       badge: "4 Replacement Options",
       svgZone: "roots",
-      teeth: ["14", "15", "16", "36", "46"],
+      teeth: ["14", "15", "16", "25"],
       anim: "implant",
       ids: ["implants", "bridges", "dentures", "extractions"]
     },
     gums: {
-      title: "Check-up, Gumline & Hygiene (PRSI €30)",
-      desc: "Routine 6–12 month check-ups (PRSI free exam once/yr), hygienist scale & polish (€30 PRSI balance), periodontal gum therapy, and gentle pain-free care.",
-      badge: "4 Preventive & Comfort Options",
+      title: "Full Mouth, Hygiene & PRSI Check-up (€30)",
+      desc: "Routine 6–12 month check-ups for all teeth (PRSI free exam once/yr), hygienist scale & polish (€30 PRSI), periodontal gum therapy, and pain-free care.",
+      badge: "4 Full-Mouth Options",
       svgZone: "gums",
       teeth: ALL_FDI_TEETH,
       anim: "hygiene",
@@ -730,10 +779,10 @@
     },
     urgent: {
       title: "Same-Day Emergency & Wisdom Care — Until 8:00 PM",
-      desc: "Acute toothache, wisdom tooth flare-ups (18–48), broken teeth, or loose crowns. Call 01 280 9576 during opening hours for a €60 emergency consult.",
+      desc: "Acute toothache, wisdom tooth flare-ups (18, 28), broken teeth, or loose crowns. Call 01 280 9576 during opening hours for a €60 emergency consult.",
       badge: "6 Urgent Care Options",
       svgZone: "urgent",
-      teeth: ["18", "28", "38", "48", "26", "11"],
+      teeth: ["18", "28", "26", "11"],
       anim: "urgent",
       ids: ["emergency", "extractions", "root-canal", "fillings", "pain-free", "gum-treatment"]
     },
@@ -742,7 +791,7 @@
       desc: "Decades of gentle experience helping anxious patients return comfortably. Local anaesthetic offered for every procedure, with quiet 8am or 6–8pm slots.",
       badge: "4 Gentle Care Options",
       svgZone: "nervous",
-      teeth: ["26", "36"],
+      teeth: ["16", "26"],
       anim: "hygiene",
       ids: ["pain-free", "exam", "cleaning", "emergency"]
     }
@@ -755,10 +804,14 @@
     const grid = document.getElementById("atlas-grid");
     if (!grid) return;
 
-    const archIds = ARCH_ZONES[activeArchZone]?.ids;
+    let archIds = ARCH_ZONES[activeArchZone]?.ids;
+    if (selectedToothCode) {
+      const pos = selectedToothCode.slice(1);
+      archIds = TOOTH_POSITION_MAP[pos]?.ids || archIds;
+    }
 
     grid.innerHTML = TREATMENTS.map((tx) => {
-      const hasFilter = activeArchZone !== "all";
+      const hasFilter = Boolean(selectedToothCode) || activeArchZone !== "all";
       const matches = !archIds || archIds.includes(tx.id);
       const isSelected = tx.id === selectedTxId;
       const classes = [
@@ -1178,6 +1231,19 @@
 
   let selectedToothCode = null;
 
+  function setArchCenterReadout(codeText, subText) {
+    const codeEl = document.getElementById("odonto-center-code");
+    const subEl = document.getElementById("odonto-center-sub");
+    if (codeEl) codeEl.textContent = codeText;
+    if (subEl) subEl.textContent = subText;
+  }
+
+  function updateResetVisibility() {
+    const resetRow = document.getElementById("arch-reset-row");
+    if (!resetRow) return;
+    resetRow.hidden = !selectedToothCode && activeArchZone === "all";
+  }
+
   function renderOdontogramSvg() {
     const svg = document.getElementById("odontogram-svg");
     if (!svg) return;
@@ -1185,32 +1251,29 @@
     const svgNs = "http://www.w3.org/2000/svg";
     svg.innerHTML = "";
 
-    // Clinical quadrant dividers and subtle arch labels
+    // Soft horseshoe gumline contour sitting behind the 16-tooth arch
+    const gumArch = document.createElementNS(svgNs, "path");
+    gumArch.setAttribute("class", "odonto-gum-arch");
+    gumArch.setAttribute(
+      "d",
+      "M 28 312 C 26 168, 86 24, 204.5 24 C 323 24, 383 168, 381 312 C 362 312, 344 298, 340 264 C 334 176, 294 64, 204.5 64 C 115 64, 75 176, 69 264 C 65 298, 47 312, 28 312 Z"
+    );
+    svg.appendChild(gumArch);
+
+    // Clinical midline divider + R/L + center palate readout
     const vLine = document.createElementNS(svgNs, "line");
     vLine.setAttribute("x1", "204.5");
-    vLine.setAttribute("y1", "18");
+    vLine.setAttribute("y1", "8");
     vLine.setAttribute("x2", "204.5");
-    vLine.setAttribute("y2", "676");
+    vLine.setAttribute("y2", "318");
     vLine.setAttribute("stroke", "rgba(118, 196, 189, 0.14)");
     vLine.setAttribute("stroke-dasharray", "4 6");
     vLine.setAttribute("stroke-width", "1.2");
     svg.appendChild(vLine);
 
-    const hLine = document.createElementNS(svgNs, "line");
-    hLine.setAttribute("x1", "22");
-    hLine.setAttribute("y1", "347");
-    hLine.setAttribute("x2", "387");
-    hLine.setAttribute("y2", "347");
-    hLine.setAttribute("stroke", "rgba(118, 196, 189, 0.18)");
-    hLine.setAttribute("stroke-dasharray", "4 6");
-    hLine.setAttribute("stroke-width", "1.2");
-    svg.appendChild(hLine);
-
     [
-      { text: "UPPER ARCH", x: "204.5", y: "212", anchor: "middle" },
-      { text: "LOWER ARCH", x: "204.5", y: "494", anchor: "middle" },
-      { text: "R", x: "42", y: "336", anchor: "start" },
-      { text: "L", x: "367", y: "336", anchor: "end" }
+      { text: "R", x: "94", y: "312", anchor: "start" },
+      { text: "L", x: "315", y: "312", anchor: "end" }
     ].forEach((lbl) => {
       const textEl = document.createElementNS(svgNs, "text");
       textEl.setAttribute("class", "odonto-label");
@@ -1221,7 +1284,24 @@
       svg.appendChild(textEl);
     });
 
-    let toothIdx = 0;
+    const centerCode = document.createElementNS(svgNs, "text");
+    centerCode.setAttribute("id", "odonto-center-code");
+    centerCode.setAttribute("class", "odonto-center-code");
+    centerCode.setAttribute("x", "204.5");
+    centerCode.setAttribute("y", "210");
+    centerCode.setAttribute("text-anchor", "middle");
+    centerCode.textContent = "Dental Arch";
+    svg.appendChild(centerCode);
+
+    const centerSub = document.createElementNS(svgNs, "text");
+    centerSub.setAttribute("id", "odonto-center-sub");
+    centerSub.setAttribute("class", "odonto-center-sub");
+    centerSub.setAttribute("x", "204.5");
+    centerSub.setAttribute("y", "232");
+    centerSub.setAttribute("text-anchor", "middle");
+    centerSub.textContent = "Tap 1 tooth or pick full-arch care";
+    svg.appendChild(centerSub);
+
     ODONTOGRAM_QUADRANTS.forEach((quadrant) => {
       const qGroup = document.createElementNS(svgNs, "g");
       if (quadrant.transform) {
@@ -1235,7 +1315,8 @@
           zone: "molars",
           txId: "exam"
         };
-        const fullLabel = `${quadrant.label} ${meta.name} (FDI ${fdi})`;
+        const fullLabel = `${quadrant.label} ${meta.name} (Tooth #${fdi})`;
+        const archOrderIdx = ALL_FDI_TEETH.indexOf(fdi);
 
         const g = document.createElementNS(svgNs, "g");
         g.setAttribute("class", "odonto-tooth");
@@ -1247,7 +1328,7 @@
         g.setAttribute("tabindex", "0");
         g.setAttribute("role", "button");
         g.setAttribute("aria-label", fullLabel);
-        g.style.setProperty("--tooth-idx", String(toothIdx++));
+        g.style.setProperty("--tooth-idx", String(archOrderIdx >= 0 ? archOrderIdx : 0));
 
         const titleEl = document.createElementNS(svgNs, "title");
         titleEl.textContent = fullLabel;
@@ -1280,8 +1361,11 @@
     });
   }
 
-  function setToothStates({ selected = null, targets = [], anim = null } = {}) {
+  function setToothStates({ selected = null, targets = [], anim = null, gumActive = false } = {}) {
     const targetSet = new Set(targets);
+    document.querySelectorAll("#odontogram-svg .odonto-gum-arch").forEach((gum) => {
+      gum.classList.toggle("is-active", Boolean(gumActive));
+    });
     document.querySelectorAll("#odontogram-svg .odonto-tooth").forEach((el) => {
       const fdi = el.getAttribute("data-tooth");
       const isSelected = selected === fdi;
@@ -1306,7 +1390,14 @@
     if (descEl) descEl.textContent = cfg.desc;
     if (badgeEl) badgeEl.textContent = cfg.badge;
 
-    setToothStates({ selected: null, targets: cfg.teeth, anim: cfg.anim });
+    setArchCenterReadout(cfg.badge, cfg.title.split("—")[0].trim());
+    setToothStates({
+      selected: null,
+      targets: cfg.teeth,
+      anim: cfg.anim,
+      gumActive: cfg.anim === "hygiene" || cfg.anim === "sweep"
+    });
+    updateResetVisibility();
   }
 
   function updateArchUI(zoneKey, toothCode, toothLabel) {
@@ -1315,15 +1406,27 @@
     const descEl = document.getElementById("arch-zone-desc");
     const badgeEl = document.getElementById("arch-active-badge");
 
-    if (titleEl) titleEl.textContent = toothLabel ? toothLabel : cfg.title;
-    if (descEl) descEl.textContent = cfg.desc;
-    if (badgeEl) badgeEl.textContent = toothCode ? `FDI ${toothCode} Selected` : cfg.badge;
+    if (toothCode) {
+      const pos = toothCode.slice(1);
+      const posMeta = TOOTH_POSITION_MAP[pos];
+      const shortName = toothLabel.replace(/\s*\(Tooth[^)]*\)$/, "");
+      if (titleEl) titleEl.textContent = toothLabel;
+      if (descEl && posMeta?.desc) descEl.textContent = posMeta.desc;
+      if (badgeEl) badgeEl.textContent = `Tooth #${toothCode} Selected`;
+      setArchCenterReadout(`Tooth #${toothCode}`, `${shortName} · Tap again to reset`);
+    } else {
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      if (badgeEl) badgeEl.textContent = cfg.badge;
+      setArchCenterReadout(
+        zoneKey === "all" ? "Dental Arch" : cfg.badge,
+        zoneKey === "all" ? "Tap 1 tooth or pick full-arch care" : cfg.title.split("—")[0].trim()
+      );
+    }
 
     document.querySelectorAll("#arch-zone-pills [data-arch-zone], .arch-zone-legend [data-arch-zone]").forEach((btn) => {
       const btnZone = btn.getAttribute("data-arch-zone");
-      const active =
-        btnZone === zoneKey ||
-        (cfg.svgZone && btnZone === cfg.svgZone && btn.classList.contains("arch-legend-btn"));
+      const active = !toothCode && btnZone === zoneKey;
       btn.classList.toggle("is-active", Boolean(active));
     });
 
@@ -1331,10 +1434,23 @@
       const toothEl = document.querySelector(`#odontogram-svg .odonto-tooth[data-tooth="${toothCode}"]`);
       const txId = toothEl?.getAttribute("data-tooth-tx") || "exam";
       const anim = (SERVICE_TEETH[txId] && SERVICE_TEETH[txId].anim) || "crown";
-      setToothStates({ selected: toothCode, targets: [], anim });
+      setToothStates({ selected: toothCode, targets: [], anim, gumActive: false });
     } else {
-      setToothStates({ selected: null, targets: cfg.teeth || [], anim: cfg.anim || null });
+      setToothStates({
+        selected: null,
+        targets: cfg.teeth || [],
+        anim: cfg.anim || null,
+        gumActive: zoneKey === "all" || zoneKey === "gums"
+      });
     }
+    updateResetVisibility();
+  }
+
+  function resetToAllTeeth() {
+    selectedToothCode = null;
+    activeArchZone = "all";
+    updateArchUI("all", null, null);
+    renderAtlasGrid();
   }
 
   function handleToothSelect(tooth) {
@@ -1344,17 +1460,16 @@
     const recommendedTx = tooth.getAttribute("data-tooth-tx");
 
     if (selectedToothCode === code) {
-      selectedToothCode = null;
-      activeArchZone = "all";
-      updateArchUI("all", null, null);
-    } else {
-      selectedToothCode = code;
-      activeArchZone = zone;
-      updateArchUI(zone, code, label);
-      if (recommendedTx && SERVICE_TEETH[recommendedTx]) {
-        selectedTxId = recommendedTx;
-        renderDossier(selectedTxId);
-      }
+      resetToAllTeeth();
+      return;
+    }
+
+    selectedToothCode = code;
+    activeArchZone = zone;
+    updateArchUI(zone, code, label);
+    if (recommendedTx && SERVICE_TEETH[recommendedTx]) {
+      selectedTxId = recommendedTx;
+      renderDossier(selectedTxId);
     }
     renderAtlasGrid();
   }
@@ -1365,6 +1480,11 @@
 
     renderOdontogramSvg();
     applyOdontogramService(selectedTxId);
+
+    const resetBtn = document.getElementById("arch-reset-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", resetToAllTeeth);
+    }
 
     card.addEventListener("click", (e) => {
       const tooth = e.target.closest("#odontogram-svg [data-tooth]");
@@ -1402,19 +1522,32 @@
       if (!tooth) return;
       const code = tooth.getAttribute("data-tooth");
       const label = tooth.getAttribute("data-tooth-label");
+      const shortName = label.replace(/\s*\(Tooth[^)]*\)$/, "");
       const badgeEl = document.getElementById("arch-active-badge");
-      if (badgeEl) badgeEl.textContent = `FDI ${code} · ${label.replace(/\s*\(FDI[^)]*\)$/, "")}`;
+      if (badgeEl) badgeEl.textContent = `Tooth #${code} · ${shortName}`;
+      setArchCenterReadout(`Tooth #${code}`, shortName);
     });
 
     card.addEventListener("mouseleave", () => {
       const badgeEl = document.getElementById("arch-active-badge");
-      if (!badgeEl) return;
       if (selectedToothCode) {
-        badgeEl.textContent = `FDI ${selectedToothCode} Selected`;
+        const activeTooth = document.querySelector(`#odontogram-svg .odonto-tooth[data-tooth="${selectedToothCode}"]`);
+        const shortName = activeTooth
+          ? activeTooth.getAttribute("data-tooth-label").replace(/\s*\(Tooth[^)]*\)$/, "")
+          : "Selected";
+        if (badgeEl) badgeEl.textContent = `Tooth #${selectedToothCode} Selected`;
+        setArchCenterReadout(`Tooth #${selectedToothCode}`, `${shortName} · Tap again to reset`);
       } else if (activeArchZone === "all" && SERVICE_TEETH[selectedTxId]) {
-        badgeEl.textContent = SERVICE_TEETH[selectedTxId].badge;
+        const cfg = SERVICE_TEETH[selectedTxId];
+        if (badgeEl) badgeEl.textContent = cfg.badge;
+        setArchCenterReadout(cfg.badge, cfg.title.split("—")[0].trim());
       } else {
-        badgeEl.textContent = (ARCH_ZONES[activeArchZone] || ARCH_ZONES.all).badge;
+        const cfg = ARCH_ZONES[activeArchZone] || ARCH_ZONES.all;
+        if (badgeEl) badgeEl.textContent = cfg.badge;
+        setArchCenterReadout(
+          activeArchZone === "all" ? "Dental Arch" : cfg.badge,
+          activeArchZone === "all" ? "Tap 1 tooth or pick full-arch care" : cfg.title.split("—")[0].trim()
+        );
       }
     });
   }

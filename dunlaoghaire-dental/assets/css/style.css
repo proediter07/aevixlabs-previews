@@ -1403,6 +1403,29 @@ h1, h2, h3, h4 {
   border-color: #a53d3d;
 }
 
+.arch-reset-row {
+  margin-top: 0.85rem;
+}
+
+.arch-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.92rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--teal-primary);
+  background: var(--teal-mist);
+  color: var(--teal-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.arch-reset-btn:hover {
+  background: var(--teal-deep);
+  color: #fff;
+}
+
 .arch-svg-wrap {
   background: radial-gradient(circle at 50% 25%, #263a40 0%, #162025 100%);
   border-radius: var(--radius-lg);
@@ -1430,10 +1453,37 @@ h1, h2, h3, h4 {
 }
 
 .dental-arch-svg {
-  width: min(100%, 285px);
+  width: min(100%, 360px);
   height: auto;
   display: block;
-  margin: 0.2rem auto;
+  margin: 0.25rem auto;
+}
+
+.odonto-gum-arch {
+  fill: rgba(188, 122, 128, 0.08);
+  stroke: rgba(212, 146, 152, 0.28);
+  stroke-width: 1.6;
+  transition: stroke 220ms ease, fill 220ms ease;
+}
+
+.odonto-gum-arch.is-active {
+  fill: rgba(118, 196, 189, 0.14);
+  stroke: #76c4bd;
+}
+
+.odonto-center-code {
+  fill: #f4f7f6;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.odonto-center-sub {
+  fill: rgba(182, 198, 204, 0.88);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  pointer-events: none;
 }
 
 .odonto-tooth {
