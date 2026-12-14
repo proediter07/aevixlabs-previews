@@ -546,38 +546,56 @@
   const ARCH_ZONES = {
     all: {
       title: "Tap a zone on the smile arch to explore matching care",
-      desc: "Unsure of the clinical name? Click the front smile teeth, back molars, root/missing-tooth space, or gumline on the arch to highlight the exact treatments below.",
+      desc: "Unsure of the clinical name? Click the front smile teeth, back molars, implant space, or gumline—or filter by urgency—to highlight exact treatments below.",
       badge: "15 Treatments Ready",
+      svgZone: null,
       ids: null
     },
     front: {
       title: "Front Smile Zone — Alignment, Shade & Shape",
       desc: "Discreet Invisalign clear aligners (plus 6 Month Smiles), custom lab-made teeth whitening trays, porcelain or composite veneers, and tooth-coloured fillings.",
       badge: "4 Cosmetic & Smile Options",
+      svgZone: "front",
       ids: ["invisalign", "whitening", "veneers", "fillings"]
     },
     molars: {
       title: "Back Molars & Bite — Strength & Pain Relief",
       desc: "Protect cracked, heavily filled, or aching molars with white or amalgam fillings, painless root canal treatment, custom crowns, bridges, or emergency care.",
       badge: "6 Restorative & Urgent Options",
+      svgZone: "molars",
       ids: ["crowns", "root-canal", "fillings", "bridges", "emergency", "extractions"]
     },
     roots: {
       title: "Missing Teeth & Roots — Permanent Replacement",
       desc: "Replace missing teeth permanently with titanium dental implants (20–30 yr lifespan), fixed dental bridges, or custom acrylic & chrome-cobalt dentures.",
       badge: "4 Replacement Options",
+      svgZone: "roots",
       ids: ["implants", "bridges", "dentures", "extractions"]
     },
     gums: {
-      title: "Gumline & Preventive Care — Lifelong Foundation",
+      title: "Check-up, Gumline & Hygiene (PRSI €30)",
       desc: "Routine 6–12 month check-ups (PRSI free exam once/yr), hygienist scale & polish (€30 PRSI balance), periodontal gum therapy, and gentle pain-free care.",
       badge: "4 Preventive & Comfort Options",
+      svgZone: "gums",
       ids: ["exam", "cleaning", "gum-treatment", "pain-free"]
+    },
+    urgent: {
+      title: "Same-Day Emergency Care — Mon–Thu until 8:00 PM",
+      desc: "Acute toothache, facial swelling, broken teeth, or loose crowns/veneers. Call 01 280 9576 during opening hours for a €60 same-day emergency consult.",
+      badge: "6 Urgent Care Options",
+      svgZone: "molars",
+      ids: ["emergency", "root-canal", "extractions", "fillings", "pain-free", "gum-treatment"]
+    },
+    nervous: {
+      title: "Nervous & Phobic Patient Care — Unhurried Pace",
+      desc: "Decades of gentle experience helping anxious patients return comfortably. Local anaesthetic offered for every procedure, with quiet 8am or 6–8pm slots.",
+      badge: "4 Gentle Care Options",
+      svgZone: "gums",
+      ids: ["pain-free", "exam", "cleaning", "emergency"]
     }
   };
 
   let selectedTxId = "exam";
-  let activePathway = "all";
   let activeArchZone = "all";
 
   function renderAtlasGrid() {
@@ -587,10 +605,8 @@
     const archIds = ARCH_ZONES[activeArchZone]?.ids;
 
     grid.innerHTML = TREATMENTS.map((tx) => {
-      const hasFilter = activePathway !== "all" || activeArchZone !== "all";
-      const matchesPathway = activePathway === "all" || tx.pathways.includes(activePathway);
-      const matchesArch = !archIds || archIds.includes(tx.id);
-      const matches = matchesPathway && matchesArch;
+      const hasFilter = activeArchZone !== "all";
+      const matches = !archIds || archIds.includes(tx.id);
       const isSelected = tx.id === selectedTxId;
       const classes = [
         "tx-tile",
@@ -699,7 +715,6 @@
 
   function initAtlas() {
     const grid = document.getElementById("atlas-grid");
-    const pathwayBar = document.getElementById("pathway-bar");
     const dossier = document.getElementById("atlas-dossier");
     if (!grid || !dossier) return;
 
@@ -717,32 +732,6 @@
         dossier.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
-
-    if (pathwayBar) {
-      pathwayBar.addEventListener("click", (e) => {
-        const pill = e.target.closest("[data-pathway]");
-        if (!pill) return;
-        activePathway = pill.getAttribute("data-pathway");
-        activeArchZone = "all";
-        updateArchUI("all");
-
-        pathwayBar.querySelectorAll("[data-pathway]").forEach((el) => {
-          el.classList.toggle("is-active", el === pill);
-        });
-
-        // Auto-select first matching treatment when switching pathways
-        if (activePathway !== "all") {
-          const firstMatch = TREATMENTS.find(
-            (t) => !t.isTriage && t.pathways.includes(activePathway)
-          );
-          if (firstMatch) {
-            selectedTxId = firstMatch.id;
-            renderDossier(selectedTxId);
-          }
-        }
-        renderAtlasGrid();
-      });
-    }
 
     initDentalArch();
 
@@ -1041,17 +1030,16 @@
     if (descEl) descEl.textContent = cfg.desc;
     if (badgeEl) badgeEl.textContent = cfg.badge;
 
-    document.querySelectorAll("#arch-zone-pills [data-arch-zone]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-arch-zone") === zoneKey);
+    document.querySelectorAll("#arch-zone-pills [data-arch-zone], .arch-zone-legend [data-arch-zone]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-arch-zone") === zoneKey || (cfg.svgZone && btn.getAttribute("data-arch-zone") === cfg.svgZone && btn.classList.contains("arch-legend-btn")));
     });
     document.querySelectorAll(".dental-arch-svg [data-arch-zone]").forEach((shape) => {
-      shape.classList.toggle("is-active", zoneKey !== "all" && shape.getAttribute("data-arch-zone") === zoneKey);
+      shape.classList.toggle("is-active", Boolean(cfg.svgZone) && shape.getAttribute("data-arch-zone") === cfg.svgZone);
     });
   }
 
   function initDentalArch() {
     const card = document.getElementById("dental-arch-card");
-    const pathwayBar = document.getElementById("pathway-bar");
     if (!card) return;
 
     card.addEventListener("click", (e) => {
@@ -1059,13 +1047,6 @@
       if (!target) return;
       const zone = target.getAttribute("data-arch-zone");
       activeArchZone = zone;
-      activePathway = "all";
-
-      if (pathwayBar) {
-        pathwayBar.querySelectorAll("[data-pathway]").forEach((el) => {
-          el.classList.toggle("is-active", el.getAttribute("data-pathway") === "all");
-        });
-      }
 
       updateArchUI(zone);
 

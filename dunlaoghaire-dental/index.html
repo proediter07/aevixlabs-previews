@@ -278,73 +278,104 @@
           <a href="#fees" class="btn btn--outline">Full Private &amp; PRSI Fee List</a>
         </div>
 
-        <!-- Signature Interactive Dental Arch & Zone Map -->
+        <!-- Signature Interactive Dental Arch & Unified Treatment Filter -->
         <div class="arch-card reveal" id="dental-arch-card">
           <div class="arch-card__info">
             <span class="eyebrow">Interactive Smile &amp; Arch Map</span>
             <h3 id="arch-zone-title">Tap a zone on the smile arch to explore matching care</h3>
             <p id="arch-zone-desc">
-              Unsure of the clinical name? Click the front smile teeth, back molars, root/missing-tooth space, or gumline on the arch to highlight the exact treatments below.
+              Unsure of the clinical name? Click the front smile teeth, back molars, implant space, or gumline—or filter by urgency—to highlight exact treatments below.
             </p>
-            <div class="arch-zone-pills" id="arch-zone-pills" role="group" aria-label="Dental arch clinical zones">
-              <button type="button" class="arch-zone-btn is-active" data-arch-zone="all">Full Smile Overview</button>
+            <div class="arch-zone-pills" id="arch-zone-pills" role="group" aria-label="Filter treatments by tooth zone or patient need">
+              <button type="button" class="arch-zone-btn is-active" data-arch-zone="all">All 15 Treatments</button>
               <button type="button" class="arch-zone-btn" data-arch-zone="front">Front Smile (Cosmetic)</button>
-              <button type="button" class="arch-zone-btn" data-arch-zone="molars">Back Molars &amp; Bite</button>
-              <button type="button" class="arch-zone-btn" data-arch-zone="roots">Missing Teeth &amp; Roots</button>
-              <button type="button" class="arch-zone-btn" data-arch-zone="gums">Gumline &amp; Hygiene</button>
+              <button type="button" class="arch-zone-btn" data-arch-zone="molars">Back Molars &amp; Pain</button>
+              <button type="button" class="arch-zone-btn" data-arch-zone="roots">Missing Teeth &amp; Implants</button>
+              <button type="button" class="arch-zone-btn" data-arch-zone="gums">Check-up &amp; Gums (PRSI)</button>
+              <button type="button" class="arch-zone-btn arch-zone-btn--urgent" data-arch-zone="urgent">Same-Day Emergency</button>
+              <button type="button" class="arch-zone-btn" data-arch-zone="nervous">Nervous / Phobic Care</button>
             </div>
           </div>
 
           <div class="arch-svg-wrap">
             <div class="arch-svg-caption">
-              <span>UPPER DENTAL ARCH · CLICK ANY ZONE</span>
+              <span>UPPER ANATOMICAL ARCH · CLICK TEETH OR GUMLINE</span>
               <strong id="arch-active-badge">15 Treatments Ready</strong>
             </div>
-            <svg class="dental-arch-svg" viewBox="0 0 420 155" role="img" aria-label="Interactive upper dental arch diagram">
-              <!-- Gumline Curve (Gums & Hygiene Zone) -->
+            <svg class="dental-arch-svg" viewBox="0 0 440 190" role="img" aria-label="Anatomical upper dental arch diagram">
+              <defs>
+                <linearGradient id="toothEnamel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7f5ef" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#dce8e6" stop-opacity="0.16" />
+                </linearGradient>
+                <linearGradient id="toothHover" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a8e4de" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#5bb8b0" stop-opacity="0.45" />
+                </linearGradient>
+                <linearGradient id="toothActive" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                  <stop offset="100%" stop-color="#9fe2db" stop-opacity="0.88" />
+                </linearGradient>
+              </defs>
+
+              <!-- Soft Palatal Horseshoe & Gumline Band -->
               <path
                 class="arch-gum-arc"
                 data-arch-zone="gums"
-                d="M 42 132 C 64 42, 134 18, 210 18 C 286 18, 356 42, 378 132"
+                d="M 46 164 C 46 62, 114 18, 220 18 C 326 18, 394 62, 394 164 C 378 164, 366 154, 360 132 C 344 74, 294 46, 220 46 C 146 46, 96 74, 80 132 C 74 154, 62 164, 46 164 Z"
               />
-              <!-- Left Molars & Premolars (Molars Zone) -->
-              <rect class="arch-tooth" data-arch-zone="molars" x="44" y="106" width="26" height="24" rx="7" />
-              <rect class="arch-tooth" data-arch-zone="molars" x="54" y="79" width="24" height="23" rx="7" />
-              <rect class="arch-tooth" data-arch-zone="molars" x="72" y="55" width="22" height="21" rx="6" />
-              <rect class="arch-tooth" data-arch-zone="molars" x="96" y="38" width="20" height="20" rx="6" />
 
-              <!-- Front 6 Smile Teeth: Canines + Incisors (Front Smile Zone) -->
-              <rect class="arch-tooth" data-arch-zone="front" x="122" y="27" width="20" height="22" rx="6" />
-              <rect class="arch-tooth" data-arch-zone="front" x="147" y="21" width="22" height="24" rx="6" />
-              <rect class="arch-tooth" data-arch-zone="front" x="175" y="18" width="27" height="26" rx="7" />
-              <rect class="arch-tooth" data-arch-zone="front" x="218" y="18" width="27" height="26" rx="7" />
-              <rect class="arch-tooth" data-arch-zone="front" x="251" y="21" width="22" height="24" rx="6" />
-              <rect class="arch-tooth" data-arch-zone="front" x="278" y="27" width="20" height="22" rx="6" />
+              <!-- Left Second Molar (UR7) -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 52 148 C 48 134, 54 122, 66 122 C 76 122, 82 132, 80 148 C 78 156, 56 158, 52 148 Z" />
+              <!-- Left First Molar (UR6) -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 58 117 C 55 103, 62 91, 75 91 C 85 91, 90 102, 87 117 C 84 124, 62 124, 58 117 Z" />
+              <!-- Left Second Premolar (UR5) -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 70 88 C 68 76, 75 67, 86 68 C 94 69, 98 78, 94 89 C 90 94, 74 94, 70 88 Z" />
+              <!-- Left First Premolar (UR4) -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 86 64 C 86 52, 94 45, 104 47 C 112 49, 115 58, 110 67 C 106 71, 90 71, 86 64 Z" />
 
-              <!-- Right Premolar & Molar + Missing-Tooth Implant Slot (Roots Zone / Molars) -->
-              <rect class="arch-tooth" data-arch-zone="molars" x="304" y="38" width="20" height="20" rx="6" />
-              <rect class="arch-tooth" data-arch-zone="roots" x="326" y="55" width="22" height="21" rx="6" stroke-dasharray="3 2" />
-              <rect class="arch-tooth" data-arch-zone="roots" x="342" y="79" width="24" height="23" rx="7" stroke-dasharray="3 2" />
-              <rect class="arch-tooth" data-arch-zone="molars" x="350" y="106" width="26" height="24" rx="7" />
+              <!-- Front 6 Smile Teeth: Canine to Canine -->
+              <!-- UR3 Canine -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 108 46 C 109 34, 117 28, 127 31 C 134 33, 136 43, 130 52 C 124 55, 111 53, 108 46 Z" />
+              <!-- UR2 Lateral Incisor -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 134 34 C 136 23, 146 19, 155 22 C 162 24, 162 35, 156 43 C 149 46, 137 42, 134 34 Z" />
+              <!-- UR1 Central Incisor -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 164 25 C 166 14, 179 12, 193 13 C 202 14, 204 26, 199 36 C 190 40, 168 38, 164 25 Z" />
+              <!-- UL1 Central Incisor -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 276 25 C 274 14, 261 12, 247 13 C 238 14, 236 26, 241 36 C 250 40, 272 38, 276 25 Z" />
+              <!-- UL2 Lateral Incisor -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 306 34 C 304 23, 294 19, 285 22 C 278 24, 278 35, 284 43 C 291 46, 303 42, 306 34 Z" />
+              <!-- UL3 Canine -->
+              <path class="arch-tooth" data-arch-zone="front" d="M 332 46 C 331 34, 323 28, 313 31 C 306 33, 304 43, 310 52 C 316 55, 329 53, 332 46 Z" />
 
-              <!-- Helpful Callout Labels -->
-              <text x="210" y="74" text-anchor="middle" fill="#76c4bd" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">FRONT SMILE · VENEERS · INVISALIGN</text>
-              <text x="108" y="120" text-anchor="middle" fill="#b6c2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">MOLARS · CROWNS · FILLINGS</text>
-              <text x="304" y="120" text-anchor="middle" fill="#b6c2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">IMPLANTS · BRIDGES</text>
-              <text x="210" y="146" text-anchor="middle" fill="#8fa0a8" font-family="JetBrains Mono, monospace" font-size="9">CLICK TEETH OR GUMLINE ARC ABOVE</text>
+              <!-- Right Premolar & Molars + Implant / Missing Tooth Slot -->
+              <!-- UL4 First Premolar -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 354 64 C 354 52, 346 45, 336 47 C 328 49, 325 58, 330 67 C 334 71, 350 71, 354 64 Z" />
+              <!-- UL5 Missing Tooth / Implant Crown Slot (Roots Zone) -->
+              <path class="arch-tooth arch-tooth--implant" data-arch-zone="roots" d="M 370 88 C 372 76, 365 67, 354 68 C 346 69, 342 78, 346 89 C 350 94, 366 94, 370 88 Z" />
+              <!-- UL6 Implant Fixture + Crown Slot (Roots Zone) -->
+              <path class="arch-tooth arch-tooth--implant" data-arch-zone="roots" d="M 382 117 C 385 103, 378 91, 365 91 C 355 91, 350 102, 353 117 C 356 124, 378 124, 382 117 Z" />
+              <!-- UL7 Second Molar -->
+              <path class="arch-tooth" data-arch-zone="molars" d="M 388 148 C 392 134, 386 122, 374 122 C 364 122, 358 132, 360 148 C 362 156, 384 158, 388 148 Z" />
+
+              <!-- Implant Thread Accent inside UL6 -->
+              <g data-arch-zone="roots" style="cursor:pointer" opacity="0.82">
+                <line x1="362" y1="103" x2="372" y2="103" stroke="#76c4bd" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="363" y1="108" x2="371" y2="108" stroke="#76c4bd" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="364.5" y1="113" x2="369.5" y2="113" stroke="#76c4bd" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Center Palate Callout (Clean, Zero Tooth Overlap) -->
+              <text x="220" y="102" text-anchor="middle" fill="#e6f4f2" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="500">Upper Dental Arch</text>
+              <text x="220" y="121" text-anchor="middle" fill="#8fb3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Select front smile, molars, implant space, or gumline</text>
             </svg>
+            <div class="arch-zone-legend">
+              <button type="button" class="arch-legend-btn" data-arch-zone="front"><span class="arch-legend-dot"></span>Front Smile</button>
+              <button type="button" class="arch-legend-btn" data-arch-zone="molars"><span class="arch-legend-dot"></span>Molars &amp; Bite</button>
+              <button type="button" class="arch-legend-btn" data-arch-zone="roots"><span class="arch-legend-dot"></span>Implants / Missing</button>
+              <button type="button" class="arch-legend-btn" data-arch-zone="gums"><span class="arch-legend-dot" style="background:#e298a0"></span>Gumline &amp; Hygiene</button>
+            </div>
           </div>
-        </div>
-
-        <!-- Patient Intent / Pathway Filter -->
-        <div class="pathway-bar" id="pathway-bar" role="group" aria-label="Filter treatments by patient need">
-          <span class="pathway-bar__label">What brings you in?</span>
-          <button type="button" class="pathway-pill is-active" data-pathway="all">All 15 Treatments</button>
-          <button type="button" class="pathway-pill" data-pathway="checkup">Check-up &amp; PRSI Clean</button>
-          <button type="button" class="pathway-pill" data-pathway="urgent">Toothache &amp; Emergencies</button>
-          <button type="button" class="pathway-pill" data-pathway="cosmetic">Whitening, Veneers &amp; Invisalign</button>
-          <button type="button" class="pathway-pill" data-pathway="damaged">Broken or Missing Teeth</button>
-          <button type="button" class="pathway-pill" data-pathway="nervous">Nervous / Phobic Patient</button>
         </div>
 
         <!-- Split Stage: Left 16-Icon Tactile Matrix | Right Sticky Clinical Dossier -->
@@ -833,57 +864,80 @@
         <!-- Map & Transit Dossier -->
         <div class="map-card">
           <div class="map-stage" id="map-stage">
-            <svg class="map-svg" viewBox="0 0 640 360" role="img" aria-label="Illustrated street map of 99 George's Street Upper, Dun Laoghaire, showing Dun Laoghaire Harbour, DART Station, Marine Road, and the Post Office">
-              <!-- Dublin Bay & Harbour Water -->
-              <rect width="640" height="360" fill="#f3f0e8" />
-              <path d="M 0 0 L 640 0 L 640 105 C 520 112, 390 102, 260 95 C 150 90, 60 88, 0 96 Z" fill="#cde5e6" />
-              <path d="M 410 103 L 455 34 L 478 38 L 438 104 Z" fill="#e5dfd2" />
-              <path d="M 110 92 L 122 25 L 145 27 L 136 93 Z" fill="#e5dfd2" />
-              <text x="275" y="54" fill="#2c7075" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2">DUN LAOGHAIRE HARBOUR</text>
+            <svg class="map-svg" viewBox="0 0 640 360" role="img" aria-label="Architectural street map of 99 George's Street Upper, Dun Laoghaire, showing Dun Laoghaire Harbour, DART Station, Marine Road, and the Post Office">
+              <defs>
+                <linearGradient id="harbourSea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b9dcde" />
+                  <stop offset="100%" stop-color="#d7ecec" />
+                </linearGradient>
+              </defs>
 
-              <!-- Peoples Park & Green Areas -->
-              <rect x="498" y="152" width="120" height="86" rx="12" fill="#dceadd" />
-              <text x="558" y="198" text-anchor="middle" fill="#46684b" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">People's Park</text>
+              <!-- Base Townland & Dublin Bay Harbour -->
+              <rect width="640" height="360" fill="#f2efe7" />
+              <path d="M 0 0 L 640 0 L 640 104 C 520 112, 390 100, 260 93 C 150 88, 60 86, 0 94 Z" fill="url(#harbourSea)" />
+              <!-- Subtle Sea Contour Ripples -->
+              <path d="M 20 68 Q 160 58 310 66 T 610 62" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+              <path d="M 40 36 Q 210 28 380 38 T 620 32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
 
-              <!-- Railway / DART Line along Coast -->
-              <path d="M 0 118 Q 320 124 640 118" fill="none" stroke="#8a969d" stroke-width="3" stroke-dasharray="6 5" />
+              <!-- West Pier & East Pier -->
+              <path d="M 96 90 L 116 20 L 138 23 L 122 91 Z" fill="#e4ded0" stroke="#ccc4b4" stroke-width="1" />
+              <path d="M 426 102 L 478 24 L 502 29 L 456 104 Z" fill="#e4ded0" stroke="#ccc4b4" stroke-width="1" />
+              <circle cx="491" cy="27" r="3.5" fill="#d96b52" />
+              <text x="275" y="52" text-anchor="middle" fill="#215f64" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.2">DUN LAOGHAIRE HARBOUR</text>
 
-              <!-- Roads: Crofton Rd, Marine Rd, George's St Upper & Lower -->
+              <!-- Architectural Town Blocks -->
+              <rect x="34" y="148" width="224" height="72" rx="8" fill="#eae5da" />
+              <rect x="298" y="148" width="96" height="72" rx="8" fill="#eae5da" />
+              <rect x="430" y="148" width="54" height="74" rx="8" fill="#eae5da" />
+              <rect x="34" y="262" width="224" height="74" rx="8" fill="#eae5da" />
+              <rect x="298" y="262" width="96" height="74" rx="8" fill="#eae5da" />
+              <rect x="430" y="264" width="176" height="72" rx="8" fill="#eae5da" />
+
+              <!-- People's Park & Tree Canopy -->
+              <rect x="500" y="148" width="114" height="84" rx="12" fill="#d7e8d8" stroke="#bdd4be" />
+              <circle cx="524" cy="172" r="10" fill="#bfd9c1" />
+              <circle cx="592" cy="208" r="12" fill="#bfd9c1" />
+              <text x="557" y="195" text-anchor="middle" fill="#3a5e40" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">People's Park</text>
+
+              <!-- Coastal DART Rail Line -->
+              <path d="M 0 116 Q 320 122 640 116" fill="none" stroke="#829098" stroke-width="2.5" stroke-dasharray="6 4" />
+
+              <!-- Roads: Crofton Rd, Marine Rd, Royal Marine Rd, George's St -->
               <path d="M 0 132 L 640 132" fill="none" stroke="#ffffff" stroke-width="14" />
               <path d="M 0 132 L 640 132" fill="none" stroke="#d5cfc2" stroke-width="1" />
-              <text x="165" y="136" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">Crofton Road</text>
+              <text x="128" y="135.5" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Crofton Road</text>
 
-              <!-- Marine Road (DART -> George's St) -->
-              <path d="M 278 124 L 278 345" fill="none" stroke="#ffffff" stroke-width="16" />
-              <text x="264" y="192" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" transform="rotate(-90 264 192)">Marine Rd</text>
-
-              <!-- George's Street Upper & Lower (Main Street) -->
-              <path d="M 20 242 Q 300 236 620 250" fill="none" stroke="#ffffff" stroke-width="20" />
-              <path d="M 20 242 Q 300 236 620 250" fill="none" stroke="#c8c0b1" stroke-width="1.2" />
-              <text x="128" y="246" fill="#2c353b" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">George's Street Upper</text>
-              <text x="430" y="247" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">George's St Lower</text>
+              <!-- Marine Road -->
+              <path d="M 278 122 L 278 350" fill="none" stroke="#ffffff" stroke-width="16" />
+              <text x="263" y="200" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" transform="rotate(-90 263 200)">Marine Rd</text>
 
               <!-- Royal Marine Rd -->
-              <path d="M 412 132 L 412 345" fill="none" stroke="#ffffff" stroke-width="12" />
+              <path d="M 412 132 L 412 350" fill="none" stroke="#ffffff" stroke-width="13" />
+
+              <!-- George's Street Upper & Lower -->
+              <path d="M 16 242 Q 300 236 624 250" fill="none" stroke="#ffffff" stroke-width="22" />
+              <path d="M 16 242 Q 300 236 624 250" fill="none" stroke="#c8c0b1" stroke-width="1.2" />
+              <text x="148" y="246" text-anchor="middle" fill="#2c353b" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">George's Street Upper</text>
+              <text x="515" y="249" text-anchor="middle" fill="#5e6a71" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">George's St Lower</text>
+
+              <!-- Walking Route from DART to Clinic -->
+              <path d="M 278 130 L 278 238 L 348 238" fill="none" stroke="#228b84" stroke-width="2.5" stroke-dasharray="5 4" />
 
               <!-- DART Station Badge -->
-              <g transform="translate(206, 98)">
+              <g transform="translate(206, 95)">
                 <rect x="0" y="0" width="144" height="24" rx="12" fill="#1b2429" />
                 <circle cx="14" cy="12" r="4.5" fill="#4cd4a9" />
                 <text x="26" y="15.5" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">DART Station (2–5m)</text>
               </g>
 
-              <!-- Walking Path from DART to Clinic -->
-              <path d="M 278 134 L 278 238 L 348 238" fill="none" stroke="#228b84" stroke-width="2.5" stroke-dasharray="5 4" />
-
               <!-- Bus Stop Marker -->
-              <g transform="translate(112, 150)">
-                <rect x="0" y="0" width="122" height="22" rx="6" fill="#ffffff" stroke="#b9c3c8" />
-                <text x="61" y="14.5" text-anchor="middle" fill="#186b66" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Bus 46A · 7 · 59 · 63</text>
+              <g transform="translate(92, 156)">
+                <rect x="0" y="0" width="146" height="24" rx="7" fill="#ffffff" stroke="#b9c3c8" />
+                <text x="73" y="15.5" text-anchor="middle" fill="#186b66" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Bus 46A · 7 · 59 · 63 · 75</text>
               </g>
 
               <!-- Post Office Landmark beside Clinic -->
-              <g transform="translate(362, 255)">
+              <g transform="translate(308, 268)">
                 <rect x="0" y="0" width="96" height="22" rx="6" fill="#f7f4ec" stroke="#c8c0b1" />
                 <text x="48" y="14.5" text-anchor="middle" fill="#435058" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">An Post Office</text>
               </g>
@@ -892,9 +946,9 @@
               <g transform="translate(348, 236)">
                 <circle cx="0" cy="0" r="24" fill="rgba(34,139,132,0.18)" />
                 <circle cx="0" cy="0" r="10" fill="#228b84" stroke="#ffffff" stroke-width="3" />
-                <rect x="-98" y="-56" width="208" height="38" rx="10" fill="#1b2429" />
-                <text x="6" y="-39" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Dun Laoghaire Dental</text>
-                <text x="6" y="-25" text-anchor="middle" fill="#76c4bd" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">99 George's St Upper · A96 R6W0</text>
+                <rect x="-98" y="-58" width="208" height="38" rx="10" fill="#1b2429" />
+                <text x="6" y="-41" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Dun Laoghaire Dental</text>
+                <text x="6" y="-27" text-anchor="middle" fill="#76c4bd" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">99 George's St Upper · A96 R6W0</text>
               </g>
             </svg>
             <button type="button" class="map-live-toggle" id="load-live-map">
