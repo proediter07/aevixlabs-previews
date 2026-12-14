@@ -738,45 +738,58 @@
           <h2>Words from real patients who visit us on George's Street.</h2>
         </div>
 
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div>
-              <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <blockquote>
-                “The team at Dun Laoghaire Dental are really friendly and professional. I had a check up and a cleaning with Dr Tom O'Connor and he was very thorough and informative. Would highly recommend this practice as I had a great experience and was made feel comfortable.”
-              </blockquote>
-            </div>
-            <div class="review-card__footer">
-              <strong>Verified Practice Patient</strong>
-              <span>Check-up &amp; Cleaning</span>
-            </div>
-          </article>
+        <div class="reviews-carousel" id="reviews-carousel">
+          <div class="reviews-track" id="reviews-track" tabindex="0" aria-label="Patient testimonials">
+            <article class="review-card">
+              <div>
+                <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <blockquote>
+                  “The team at Dun Laoghaire Dental are really friendly and professional. I had a check up and a cleaning with Dr Tom O'Connor and he was very thorough and informative. Would highly recommend this practice as I had a great experience and was made feel comfortable.”
+                </blockquote>
+              </div>
+              <div class="review-card__footer">
+                <strong>Verified Practice Patient</strong>
+                <span>Check-up &amp; Cleaning</span>
+              </div>
+            </article>
 
-          <article class="review-card">
-            <div>
-              <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <blockquote>
-                “I had an appointment today in Dun Laoghaire Dental, the staff was extremely friendly and helpful. Dr Tom O'Connor was amazing, very pleasant and gave me great advice. I am looking forward to my next visit and would highly recommend this place.”
-              </blockquote>
-            </div>
-            <div class="review-card__footer">
-              <strong>Verified Practice Patient</strong>
-              <span>Consultation &amp; Advice</span>
-            </div>
-          </article>
+            <article class="review-card">
+              <div>
+                <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <blockquote>
+                  “I had an appointment today in Dun Laoghaire Dental, the staff was extremely friendly and helpful. Dr Tom O'Connor was amazing, very pleasant and gave me great advice. I am looking forward to my next visit and would highly recommend this place.”
+                </blockquote>
+              </div>
+              <div class="review-card__footer">
+                <strong>Verified Practice Patient</strong>
+                <span>Consultation &amp; Advice</span>
+              </div>
+            </article>
 
-          <article class="review-card">
-            <div>
-              <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <blockquote>
-                “I have a phobia of the dentist and Dr O'Connor is the first dentist I have returned to for follow up treatments. Dr O'Connor and his team have been very considerate of my phobia and have been incredibly nice and patient with me throughout my visits.”
-              </blockquote>
+            <article class="review-card">
+              <div>
+                <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <blockquote>
+                  “I have a phobia of the dentist and Dr O'Connor is the first dentist I have returned to for follow up treatments. Dr O'Connor and his team have been very considerate of my phobia and have been incredibly nice and patient with me throughout my visits.”
+                </blockquote>
+              </div>
+              <div class="review-card__footer">
+                <strong>Verified Nervous Patient</strong>
+                <span>Phobia-Friendly Care</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="reviews-controls">
+            <button type="button" class="reviews-arrow" id="reviews-prev" aria-label="Previous review">←</button>
+            <div class="reviews-dots" id="reviews-dots" role="tablist" aria-label="Choose a patient review">
+              <button type="button" class="reviews-dot is-active" data-review-idx="0" aria-label="Review 1 of 3"></button>
+              <button type="button" class="reviews-dot" data-review-idx="1" aria-label="Review 2 of 3"></button>
+              <button type="button" class="reviews-dot" data-review-idx="2" aria-label="Review 3 of 3"></button>
             </div>
-            <div class="review-card__footer">
-              <strong>Verified Nervous Patient</strong>
-              <span>Phobia-Friendly Care</span>
-            </div>
-          </article>
+            <span class="reviews-counter" id="reviews-counter">1 / 3</span>
+            <button type="button" class="reviews-arrow" id="reviews-next" aria-label="Next review">→</button>
+          </div>
         </div>
       </div>
     </section>

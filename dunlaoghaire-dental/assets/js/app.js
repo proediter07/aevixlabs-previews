@@ -1765,6 +1765,72 @@
     });
   }
 
+  function initReviewsCarousel() {
+    const track = document.getElementById("reviews-track");
+    const prevBtn = document.getElementById("reviews-prev");
+    const nextBtn = document.getElementById("reviews-next");
+    const dotsWrap = document.getElementById("reviews-dots");
+    const counter = document.getElementById("reviews-counter");
+    if (!track) return;
+
+    const cards = Array.from(track.querySelectorAll(".review-card"));
+    const total = cards.length;
+    if (!total) return;
+
+    let currentIdx = 0;
+
+    function syncIndicators(idx) {
+      currentIdx = Math.max(0, Math.min(total - 1, idx));
+      if (counter) counter.textContent = `${currentIdx + 1} / ${total}`;
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll("[data-review-idx]").forEach((dot) => {
+          dot.classList.toggle("is-active", Number(dot.getAttribute("data-review-idx")) === currentIdx);
+        });
+      }
+    }
+
+    function goToReview(idx) {
+      const targetIdx = (idx + total) % total;
+      const card = cards[targetIdx];
+      if (!card) return;
+      track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+      syncIndicators(targetIdx);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goToReview(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goToReview(currentIdx + 1));
+
+    if (dotsWrap) {
+      dotsWrap.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-review-idx]");
+        if (!dot) return;
+        goToReview(Number(dot.getAttribute("data-review-idx")));
+      });
+    }
+
+    let scrollTimer;
+    track.addEventListener(
+      "scroll",
+      () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const center = track.scrollLeft + track.clientWidth / 2;
+          let nearest = 0;
+          let bestDist = Infinity;
+          cards.forEach((card, i) => {
+            const dist = Math.abs(card.offsetLeft + card.clientWidth / 2 - center);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = i;
+            }
+          });
+          syncIndicators(nearest);
+        }, 50);
+      },
+      { passive: true }
+    );
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     updateDublinStatus();
     setInterval(updateDublinStatus, 60000);
@@ -1775,6 +1841,7 @@
     initFees();
     initLightbox();
     initBookingForm();
+    initReviewsCarousel();
     initLiveMapToggle();
     initEircodeCopy();
     initEmergencyModal();

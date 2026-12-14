@@ -65,6 +65,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -74,7 +76,20 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero__grid > *,
+.atlas-stage > *,
+.heritage-grid > *,
+.fees-layout > *,
+.contact-grid > *,
+.arch-card > *,
+.estimator-card > *,
+.footer-grid > * {
+  min-width: 0;
 }
 
 img {
@@ -444,7 +459,7 @@ h1, h2, h3, h4 {
    Hero — Editorial Split with Authentic Georgian Townhouse & Team
    ========================================================================== */
 .hero {
-  padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(3rem, 5vw, 4.5rem);
+  padding: clamp(0.95rem, 2.2vw, 1.7rem) 0 clamp(2.5rem, 4.5vw, 4rem);
   position: relative;
 }
 
@@ -467,7 +482,7 @@ h1, h2, h3, h4 {
   font-size: 0.81rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.95rem;
 }
 
 .hero h1 {
@@ -1188,12 +1203,16 @@ h1, h2, h3, h4 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: transform var(--transition), border-color var(--transition);
 }
 
-.team-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(118, 196, 189, 0.45);
+@media (hover: hover) {
+  .team-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(118, 196, 189, 0.45);
+  }
 }
 
 .team-card__photo {
@@ -1204,6 +1223,13 @@ h1, h2, h3, h4 {
   border: 1px solid rgba(255, 255, 255, 0.22);
   overflow: hidden;
   position: relative;
+  isolation: isolate;
+  transform: translateZ(0);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
 }
 
 .team-card__photo img {
@@ -1212,6 +1238,11 @@ h1, h2, h3, h4 {
   object-fit: cover;
   object-position: center top;
   mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .team-card__body {
@@ -1980,21 +2011,95 @@ h1, h2, h3, h4 {
   background: var(--bg-sand);
 }
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+.reviews-carousel {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none;
 }
 
 .review-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
   background: var(--bg-ivory);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: 1.75rem;
+  padding: clamp(1.4rem, 3vw, 2.15rem);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.reviews-controls {
+  margin-top: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.reviews-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.reviews-arrow:hover {
+  border-color: var(--teal-primary);
+  background: var(--teal-deep);
+  color: #fff;
+}
+
+.reviews-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.reviews-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(26, 35, 40, 0.22);
+  transition: width var(--transition), background-color var(--transition);
+}
+
+.reviews-dot.is-active {
+  width: 24px;
+  background: var(--teal-primary);
+}
+
+.reviews-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 .review-card__stars {
@@ -2421,15 +2526,15 @@ h1, h2, h3, h4 {
 }
 
 .hero-frame--main img,
-.team-card__photo img,
 .heritage-photo-card img {
   transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-frame--main:hover img,
-.team-card:hover .team-card__photo img,
-.heritage-photo-card:hover img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .hero-frame--main:hover img,
+  .heritage-photo-card:hover img {
+    transform: scale(1.03);
+  }
 }
 
 .hero-hours-card {
@@ -2751,6 +2856,26 @@ h1, h2, h3, h4 {
 
   .hero__facts {
     grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, var(--container));
+  }
+
+  .arch-card,
+  .estimator-card,
+  .booking-card,
+  .fee-card {
+    padding: 1.25rem;
+  }
+
+  .hero-frame__caption {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .info-panel__header {
+    flex-wrap: wrap;
   }
 
   .dossier__meta-row {
