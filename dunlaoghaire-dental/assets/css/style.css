@@ -1435,37 +1435,51 @@ h1, h2, h3, h4 {
   display: block;
 }
 
-.arch-tooth {
-  fill: url(#toothEnamel);
-  stroke: rgba(255, 255, 255, 0.45);
-  stroke-width: 1.1;
+.arch-tooth-group {
   cursor: pointer;
-  transition: fill 200ms ease, stroke 200ms ease, filter 200ms ease, opacity 200ms ease;
 }
 
-.arch-tooth:hover {
+.arch-tooth {
+  fill: url(#toothEnamel);
+  stroke: rgba(255, 255, 255, 0.48);
+  stroke-width: 1.1;
+  transition: fill 180ms ease, stroke 180ms ease, filter 180ms ease;
+}
+
+.arch-fissure {
+  fill: none;
+  stroke: rgba(20, 32, 36, 0.35);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.arch-tooth-group:hover .arch-tooth {
   fill: url(#toothHover);
   stroke: #9ce6df;
   filter: drop-shadow(0 0 8px rgba(118, 196, 189, 0.45));
 }
 
-.arch-tooth.is-active {
-  fill: url(#toothActive);
-  stroke: #ffffff;
-  stroke-width: 1.7;
-  filter: drop-shadow(0 0 12px rgba(118, 196, 189, 0.65));
+.arch-tooth-group.is-zone-match .arch-tooth {
+  fill: rgba(159, 226, 219, 0.48);
+  stroke: rgba(255, 255, 255, 0.85);
 }
 
-.arch-tooth--implant {
-  fill: rgba(118, 196, 189, 0.14);
-  stroke: rgba(118, 196, 189, 0.65);
-  stroke-dasharray: 3.5 2.5;
+.arch-tooth-group.is-active .arch-tooth {
+  fill: url(#toothActive);
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 12px rgba(118, 196, 189, 0.72));
+}
+
+.arch-tooth-group.is-active .arch-fissure {
+  stroke: rgba(24, 107, 102, 0.55);
 }
 
 .arch-gum-arc {
-  fill: rgba(219, 138, 146, 0.14);
-  stroke: rgba(226, 152, 160, 0.55);
-  stroke-width: 2.2;
+  fill: rgba(219, 138, 146, 0.16);
+  stroke: rgba(226, 152, 160, 0.48);
+  stroke-width: 1.6;
   cursor: pointer;
   transition: fill 200ms ease, stroke 200ms ease;
 }
@@ -1474,7 +1488,7 @@ h1, h2, h3, h4 {
 .arch-gum-arc.is-active {
   fill: rgba(118, 196, 189, 0.22);
   stroke: #76c4bd;
-  stroke-width: 2.8;
+  stroke-width: 2.2;
 }
 
 .arch-zone-legend {

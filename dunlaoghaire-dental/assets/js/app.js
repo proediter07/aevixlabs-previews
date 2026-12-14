@@ -1021,20 +1021,59 @@
     }
   }
 
-  function updateArchUI(zoneKey) {
+  let selectedToothCode = null;
+
+  function setPalateReadout(title, sub) {
+    const codeEl = document.getElementById("arch-palate-code");
+    const subEl = document.getElementById("arch-palate-sub");
+    if (codeEl) codeEl.textContent = title;
+    if (subEl) subEl.textContent = sub;
+  }
+
+  function updateArchUI(zoneKey, toothCode, toothLabel) {
     const cfg = ARCH_ZONES[zoneKey] || ARCH_ZONES.all;
     const titleEl = document.getElementById("arch-zone-title");
     const descEl = document.getElementById("arch-zone-desc");
     const badgeEl = document.getElementById("arch-active-badge");
-    if (titleEl) titleEl.textContent = cfg.title;
+
+    if (titleEl) titleEl.textContent = toothLabel ? `${toothLabel}` : cfg.title;
     if (descEl) descEl.textContent = cfg.desc;
-    if (badgeEl) badgeEl.textContent = cfg.badge;
+    if (badgeEl) badgeEl.textContent = toothCode ? `${toothCode} Selected` : cfg.badge;
+
+    if (toothCode) {
+      setPalateReadout(toothCode, toothLabel.replace(/\s*\([^)]*\)$/, ""));
+    } else if (zoneKey === "all") {
+      setPalateReadout("Upper Dental Arch", "Tap any individual tooth (UR7–UL7) or the gumline");
+    } else {
+      setPalateReadout(cfg.badge, cfg.title.split("—")[0].trim());
+    }
 
     document.querySelectorAll("#arch-zone-pills [data-arch-zone], .arch-zone-legend [data-arch-zone]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-arch-zone") === zoneKey || (cfg.svgZone && btn.getAttribute("data-arch-zone") === cfg.svgZone && btn.classList.contains("arch-legend-btn")));
+      const btnZone = btn.getAttribute("data-arch-zone");
+      const active =
+        btnZone === zoneKey ||
+        (cfg.svgZone && btnZone === cfg.svgZone && btn.classList.contains("arch-legend-btn"));
+      btn.classList.toggle("is-active", Boolean(active));
     });
-    document.querySelectorAll(".dental-arch-svg [data-arch-zone]").forEach((shape) => {
-      shape.classList.toggle("is-active", Boolean(cfg.svgZone) && shape.getAttribute("data-arch-zone") === cfg.svgZone);
+
+    document.querySelectorAll(".dental-arch-svg .arch-gum-arc").forEach((arc) => {
+      arc.classList.toggle("is-active", !toothCode && cfg.svgZone === "gums");
+    });
+
+    document.querySelectorAll(".dental-arch-svg [data-tooth-code]").forEach((group) => {
+      const code = group.getAttribute("data-tooth-code");
+      const tZone = group.getAttribute("data-tooth-zone");
+      if (toothCode) {
+        group.classList.toggle("is-active", code === toothCode);
+        group.classList.remove("is-zone-match");
+      } else {
+        group.classList.remove("is-active");
+        const zoneMatches =
+          (cfg.svgZone === "front" && tZone === "front") ||
+          (cfg.svgZone === "molars" && tZone === "molars") ||
+          (cfg.svgZone === "roots" && (tZone === "molars" || code.endsWith("5") || code.endsWith("6")));
+        group.classList.toggle("is-zone-match", Boolean(zoneMatches));
+      }
     });
   }
 
@@ -1043,12 +1082,37 @@
     if (!card) return;
 
     card.addEventListener("click", (e) => {
+      const tooth = e.target.closest("[data-tooth-code]");
+      if (tooth) {
+        const code = tooth.getAttribute("data-tooth-code");
+        const label = tooth.getAttribute("data-tooth-label");
+        const zone = tooth.getAttribute("data-tooth-zone");
+
+        if (selectedToothCode === code) {
+          selectedToothCode = null;
+          activeArchZone = "all";
+          updateArchUI("all", null, null);
+        } else {
+          selectedToothCode = code;
+          activeArchZone = zone;
+          updateArchUI(zone, code, label);
+          const zoneIds = ARCH_ZONES[zone]?.ids;
+          if (zoneIds && zoneIds.length) {
+            selectedTxId = zoneIds[0];
+            renderDossier(selectedTxId);
+          }
+        }
+        renderAtlasGrid();
+        return;
+      }
+
       const target = e.target.closest("[data-arch-zone]");
       if (!target) return;
       const zone = target.getAttribute("data-arch-zone");
+      selectedToothCode = null;
       activeArchZone = zone;
 
-      updateArchUI(zone);
+      updateArchUI(zone, null, null);
 
       const zoneIds = ARCH_ZONES[zone]?.ids;
       if (zoneIds && zoneIds.length) {
@@ -1056,6 +1120,28 @@
         renderDossier(selectedTxId);
       }
       renderAtlasGrid();
+    });
+
+    card.addEventListener("mouseover", (e) => {
+      const tooth = e.target.closest("[data-tooth-code]");
+      if (!tooth) return;
+      const code = tooth.getAttribute("data-tooth-code");
+      const label = tooth.getAttribute("data-tooth-label");
+      setPalateReadout(code, label.replace(/\s*\([^)]*\)$/, ""));
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (selectedToothCode) {
+        const activeTooth = card.querySelector(`[data-tooth-code="${selectedToothCode}"]`);
+        if (activeTooth) {
+          setPalateReadout(
+            selectedToothCode,
+            activeTooth.getAttribute("data-tooth-label").replace(/\s*\([^)]*\)$/, "")
+          );
+          return;
+        }
+      }
+      updateArchUI(activeArchZone, null, null);
     });
   }
 
