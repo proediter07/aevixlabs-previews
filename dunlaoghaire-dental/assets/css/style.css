@@ -2498,6 +2498,20 @@ h1, h2, h3, h4 {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1180px) {
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .main-nav {
+    gap: 0.95rem;
+  }
+
+  .header-actions .phone-chip {
+    display: none;
+  }
+}
+
 @media (max-width: 1060px) {
   .hero__grid,
   .atlas-stage,
