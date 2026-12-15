@@ -1483,38 +1483,117 @@ h1, h2, h3, h4 {
   letter-spacing: 0.02em;
 }
 
-.dental-arch-svg {
-  width: min(100%, 360px);
-  height: auto;
+.dental-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 365px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(44, 68, 76, 0.55) 0%, rgba(16, 24, 29, 0.72) 100%);
+  border: 1px solid rgba(118, 196, 189, 0.16);
+}
+
+.dental-3d-canvas {
   display: block;
-  margin: 0.25rem auto;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
 }
 
-.odonto-gum-arch {
-  fill: rgba(188, 122, 128, 0.08);
-  stroke: rgba(212, 146, 152, 0.28);
-  stroke-width: 1.6;
-  transition: stroke 220ms ease, fill 220ms ease;
+.dental-3d-canvas:active {
+  cursor: grabbing;
 }
 
-.odonto-gum-arch.is-active {
-  fill: rgba(118, 196, 189, 0.14);
-  stroke: #76c4bd;
+.dental-3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-size: 0.84rem;
+  color: #cfe4e2;
+  background: rgba(18, 28, 33, 0.86);
+  transition: opacity 280ms ease;
 }
 
-.odonto-center-code {
-  fill: #f4f7f6;
-  font-family: var(--font-serif);
-  font-size: 21px;
+.dental-3d-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dental-3d-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(118, 196, 189, 0.25);
+  border-top-color: var(--teal-seafoam);
+  animation: d3dSpin 0.8s linear infinite;
+}
+
+@keyframes d3dSpin {
+  to { transform: rotate(360deg); }
+}
+
+.dental-3d-tip {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(16, 24, 28, 0.94);
+  border: 1px solid rgba(118, 196, 189, 0.55);
+  color: #f3faf9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+
+.dental-3d-controls {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.d3d-btn {
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(19, 29, 34, 0.82);
+  backdrop-filter: blur(8px);
+  color: #d9e6e8;
+  font-size: 0.74rem;
   font-weight: 600;
-  pointer-events: none;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
 }
 
-.odonto-center-sub {
-  fill: rgba(182, 198, 204, 0.88);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  pointer-events: none;
+.d3d-btn:hover {
+  border-color: var(--teal-seafoam);
+  color: #fff;
+}
+
+.d3d-btn.is-active {
+  background: var(--teal-primary);
+  border-color: var(--teal-seafoam);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .dental-3d-stage {
+    height: 300px;
+  }
 }
 
 .odonto-tooth {

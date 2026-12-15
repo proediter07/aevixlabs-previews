@@ -29,6 +29,14 @@
   />
 
   <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/vendor/three/three.module.min.js",
+        "three/addons/": "./assets/vendor/three/addons/"
+      }
+    }
+  </script>
 
   <!-- Local SEO Schema.org Dentist Structured Data -->
   <script type="application/ld+json">
@@ -257,13 +265,13 @@
           <a href="#fees" class="btn btn--outline">Full Private &amp; PRSI Fee List</a>
         </div>
 
-        <!-- Signature Interactive Single-Arch Clinical Odontogram & Service Map -->
+        <!-- Signature Interactive 3D Teeth & Gums Care Explorer -->
         <div class="arch-card reveal" id="dental-arch-card">
           <div class="arch-card__info">
-            <span class="eyebrow">Interactive 16-Tooth Dental Arch</span>
-            <h3 id="arch-zone-title">Tap one troubled tooth—or pick a full-mouth zone</h3>
+            <span class="eyebrow">Interactive 3D Teeth &amp; Gums</span>
+            <h3 id="arch-zone-title">Drag to rotate the 3D mouth—or tap any tooth</h3>
             <p id="arch-zone-desc">
-              Have pain or a chip in one specific tooth? Tap that exact tooth on the arch to see fixes for it. Want a check-up, cleaning, whitening, or aligners for all teeth? Pick any section below.
+              Have pain or a chip in one tooth? Tap that exact 3D tooth to see matching treatments below. Want a check-up, cleaning, whitening, or aligners for all teeth? Choose any section.
             </p>
             <div class="arch-zone-pills" id="arch-zone-pills" role="group" aria-label="Filter treatments by tooth zone or patient need">
               <button type="button" class="arch-zone-btn is-active" data-arch-zone="all">All Teeth (Show All 15)</button>
@@ -281,18 +289,21 @@
 
           <div class="arch-svg-wrap">
             <div class="arch-svg-caption">
-              <span>SINGLE ARCH · TAP 1 TOOTH OR FULL SECTION</span>
+              <span>3D TEETH &amp; GUMS · DRAG ROTATE · TAP TOOTH</span>
               <strong id="arch-active-badge">15 Services Ready</strong>
             </div>
-            <svg
-              id="odontogram-svg"
-              class="dental-arch-svg"
-              viewBox="-8 -6 425 336"
-              role="img"
-              aria-label="Interactive 16-tooth single anatomical dental arch"
-            >
-              <!-- Populated cleanly from real MIT anatomical tooth paths in app.js -->
-            </svg>
+            <div class="dental-3d-stage" id="dental-3d-stage" aria-label="Interactive 3D teeth and gums explorer">
+              <div class="dental-3d-loading" id="dental-3d-loading">
+                <span class="dental-3d-spinner" aria-hidden="true"></span>
+                <span>Loading 3D Teeth &amp; Gums…</span>
+              </div>
+              <div class="dental-3d-tip" id="dental-3d-tip" hidden></div>
+              <div class="dental-3d-controls" role="toolbar" aria-label="3D mouth camera controls">
+                <button type="button" class="d3d-btn is-active" id="d3d-jaw-btn">Close Bite</button>
+                <button type="button" class="d3d-btn" id="d3d-arch-btn">Upper Arch Only</button>
+                <button type="button" class="d3d-btn" id="d3d-reset-view">↺ Reset View</button>
+              </div>
+            </div>
             <div class="arch-zone-legend">
               <button type="button" class="arch-legend-btn" data-arch-zone="all"><span class="arch-legend-dot"></span>All Teeth</button>
               <button type="button" class="arch-legend-btn" data-arch-zone="front"><span class="arch-legend-dot"></span>Smile Zone</button>
@@ -1093,7 +1104,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Dun Laoghaire Dental · 99 George's Street Upper, Dun Laoghaire, Co. Dublin, A96 R6W0</span>
+        <span>Dun Laoghaire Dental · 99 George's Street Upper, Dun Laoghaire, Co. Dublin, A96 R6W0 · 3D teeth &amp; gingiva adapted from Dental Scope (MIT) &amp; BodyParts3D / DBCLS (CC BY-SA 2.1 JP)</span>
         <div class="social-links">
           <a class="social-pill" href="https://www.facebook.com/dunlaoghairedentaldublin" target="_blank" rel="noopener">Facebook</a>
           <a class="social-pill" href="https://www.instagram.com/dunlaoghairedental/" target="_blank" rel="noopener">Instagram</a>
@@ -1160,5 +1171,6 @@
   <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/dental3d.js"></script>
 </body>
 </html>
