@@ -281,6 +281,42 @@ async function initDental3D() {
     needsRender = true;
   }
 
+  // Public API for app.js Care Atlas synchronization (defined before load so init state syncs cleanly)
+  window.Dental3D = {
+    setHighlight({ selected = null, targets = [], anim = 'sweep' } = {}) {
+      selectedFdi = selected || null;
+      targetSet = new Set(targets || []);
+      activeAnim = anim || 'sweep';
+
+      // Auto-open bite when inspecting single lower teeth or molar/occlusal work so they are crystal clear
+      if (
+        !upperOnly &&
+        ((selectedFdi && Number(selectedFdi) >= 30) || ['crown', 'endo', 'restore', 'implant', 'bridge'].includes(activeAnim))
+      ) {
+        if (jawOpenTarget < 0.45) {
+          jawOpenTarget = 0.55;
+          if (jawBtn) {
+            jawBtn.classList.add('is-active');
+            jawBtn.textContent = 'Close Bite';
+          }
+        }
+      }
+
+      needsRender = true;
+    },
+    frameArch(mode) {
+      if (mode === 'upper' && !upperOnly) {
+        upperOnly = true;
+        lowerJawGroup.visible = false;
+        if (archBtn) {
+          archBtn.classList.add('is-active');
+          archBtn.textContent = 'Full Mouth (32)';
+        }
+        frameHome(true);
+      }
+    }
+  };
+
   // Load trimmed Teeth + Gums GLB + tooth axis metadata in parallel
   try {
     await MeshoptDecoder.ready;
@@ -353,10 +389,6 @@ async function initDental3D() {
       frameHome(false);
     }
 
-    if (loadingEl) {
-      loadingEl.classList.add('is-hidden');
-    }
-
     // Apply initial jaw posture immediately
     lowerJawGroup.matrixAutoUpdate = false;
     lowerJawGroup.matrix.copy(buildJawMatrix(jawMotion, jawOpenCur));
@@ -366,6 +398,11 @@ async function initDental3D() {
     if (window.DentalAtlas?.getCurrentHighlight) {
       const initHi = window.DentalAtlas.getCurrentHighlight();
       if (initHi) window.Dental3D.setHighlight(initHi);
+    }
+
+    renderer.render(scene, camera);
+    if (loadingEl) {
+      loadingEl.classList.add('is-hidden');
     }
   } catch (err) {
     console.error('3D Dental scope load error:', err);
@@ -501,42 +538,6 @@ async function initDental3D() {
     );
     io.observe(stage);
   }
-
-  // Public API for app.js Care Atlas synchronization
-  window.Dental3D = {
-    setHighlight({ selected = null, targets = [], anim = 'sweep' } = {}) {
-      selectedFdi = selected || null;
-      targetSet = new Set(targets || []);
-      activeAnim = anim || 'sweep';
-
-      // Auto-open bite when inspecting single lower teeth or molar/occlusal work so they are crystal clear
-      if (
-        !upperOnly &&
-        ((selectedFdi && Number(selectedFdi) >= 30) || ['crowns', 'endo', 'restore', 'implant', 'bridge'].includes(activeAnim))
-      ) {
-        if (jawOpenTarget < 0.45) {
-          jawOpenTarget = 0.55;
-          if (jawBtn) {
-            jawBtn.classList.add('is-active');
-            jawBtn.textContent = 'Close Bite';
-          }
-        }
-      }
-
-      needsRender = true;
-    },
-    frameArch(mode) {
-      if (mode === 'upper' && !upperOnly) {
-        upperOnly = true;
-        lowerJawGroup.visible = false;
-        if (archBtn) {
-          archBtn.classList.add('is-active');
-          archBtn.textContent = 'Full Mouth (32)';
-        }
-        frameHome(true);
-      }
-    }
-  };
 
   // Animation loop
   let prevTime = performance.now();
