@@ -82,8 +82,8 @@ function applyCrownRootVertexShading(geo, toothMeta, fdiNum) {
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 }
 
-function createToothMaterial() {
-  return new THREE.MeshPhysicalMaterial({
+function createToothMaterial(toothMeta) {
+  const mat = new THREE.MeshPhysicalMaterial({
     color: BASE_ENAMEL_COLOR,
     vertexColors: true,
     roughness: 0.34,
@@ -95,6 +95,29 @@ function createToothMaterial() {
     emissiveIntensity: 0,
     side: THREE.DoubleSide
   });
+
+  const cervical = toothMeta?.cervical || [0, 0, 0];
+  const axis = toothMeta?.axis || [0, 1, 0];
+  mat.userData.rootUniforms = {
+    uCervical: { value: new THREE.Vector3(cervical[0], cervical[1], cervical[2]) },
+    uToothAxis: { value: new THREE.Vector3(axis[0], axis[1], axis[2]) },
+    uRootCut: { value: toothMeta?.cervical && toothMeta?.axis ? -0.12 : -100.0 }
+  };
+
+  // Keep root tips tucked neatly inside the pink gingiva collar cleanly matching Dental Scope REST cut
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, mat.userData.rootUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('void main() {', 'varying vec3 vToothPos;\nvoid main() {')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vToothPos = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        'void main() {',
+        'uniform vec3 uCervical;\nuniform vec3 uToothAxis;\nuniform float uRootCut;\nvarying vec3 vToothPos;\nvoid main() {\n  if (dot(vToothPos - uCervical, uToothAxis) < uRootCut) discard;'
+      );
+  };
+  mat.customProgramCacheKey = () => 'dld-tooth';
+  return mat;
 }
 
 function createGingivaMaterial() {
@@ -365,7 +388,7 @@ async function initDental3D() {
         const fdi = m[1];
         const fdiNum = Number(fdi);
         applyCrownRootVertexShading(geo, teethMeta[fdi], fdiNum);
-        const mat = createToothMaterial();
+        const mat = createToothMaterial(teethMeta[fdi]);
         const mesh = new THREE.Mesh(geo, mat);
         mesh.name = key;
         mesh.userData.fdi = fdi;
